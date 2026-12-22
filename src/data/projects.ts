@@ -122,6 +122,112 @@ export const projects: Project[] = [
     hue: 277,
   },
   {
+    slug: "khata",
+    title: "Khata",
+    tagline: "Multi-tenant double-entry bookkeeping for small businesses",
+    summary:
+      "A full-stack accounting app built with Laravel, Vue 3 and PostgreSQL: invoices, bills, bank reconciliation and financial statements, all derived from one real ledger.",
+    categories: ["full-stack"],
+    featured: true,
+    role: "Designed and built end to end — the ledger core, Laravel API, PostgreSQL schema, Vue 3 frontend, CI and deployment.",
+    problem:
+      "Small-business books go wrong when balances are stored and edited separately from the transactions behind them. Totals drift, history gets overwritten, and nobody can explain where a number came from.",
+    solution:
+      "One rule: no module writes a balance. Invoices, bills, payments and bank matches all post balanced journal entries, and every figure is derived from those entries. The core accounting rules are enforced in PostgreSQL as well as in code, so they hold even if the application has a bug.",
+    features: [
+      "Invoices, credit notes, bills, expenses and payments, all posted to a double-entry ledger",
+      "Bank reconciliation with CSV import, ranked match suggestions and rules that categorise lines",
+      "Trial balance, profit & loss, balance sheet, general ledger, aged balances and tax summary, with CSV and PDF export",
+      "Multi-currency payments with realised and unrealised exchange gains and losses",
+      "Monthly period close and permanent locking, plus fiscal year-end close",
+      "Owner, accountant and viewer roles, with data isolated per company",
+      "Append-only audit history on every record",
+      "Public live demo with one-click logins, reset every night",
+    ],
+    architecture: [
+      {
+        layer: "Frontend",
+        detail: "Vue 3 and TypeScript single-page app with Pinia and Tailwind CSS, organised by feature.",
+      },
+      {
+        layer: "API",
+        detail:
+          "Laravel 13 JSON API with Sanctum authentication. Thin controllers call single-purpose action classes, and writes accept idempotency keys.",
+      },
+      {
+        layer: "Ledger core",
+        detail:
+          "A standalone PHP package for money, accounts, periods and journal entries, with no dependency on the app around it.",
+      },
+      {
+        layer: "Data",
+        detail:
+          "PostgreSQL 16 with constraint triggers for balanced, immutable entries and composite foreign keys for tenant isolation. Money is stored as integer minor units.",
+      },
+      {
+        layer: "Quality & delivery",
+        detail:
+          "Pest tests against real PostgreSQL, Vitest, PHPStan level 8 and GitHub Actions CI. Deployed with Docker on Render, with the database on Neon.",
+      },
+    ],
+    challenges: [
+      {
+        challenge: "Books that can't be corrupted",
+        solution:
+          "Enforced the rules twice: in the domain code and in database triggers. Unbalanced entries are rejected, and posted entries can't be edited, only reversed.",
+      },
+      {
+        challenge: "Keeping each company's data separate",
+        solution:
+          "Scoped every query to the signed-in company and made cross-company references impossible with composite foreign keys. A query with no company set throws an error instead of returning everyone's rows.",
+      },
+      {
+        challenge: "Matching bank lines to the books",
+        solution:
+          "Built a deterministic ranker that requires exact amounts, scores date and description similarity, and can match one bank line to several entries.",
+      },
+      {
+        challenge: "Currency rounding",
+        solution:
+          "Used integer money and apportioned converted amounts across entry lines, so rounding never leaves an entry out of balance.",
+      },
+    ],
+    stack: ["Laravel", "PHP", "Vue 3", "TypeScript", "PostgreSQL", "Pinia", "Tailwind CSS", "Pest", "Docker", "GitHub Actions"],
+    links: {
+      live: "https://khata-00rw.onrender.com",
+      repo: "https://github.com/ehsanallahi/khata",
+    },
+    image: "/images/projects/khata/khata-cover.webp",
+    imageBackground: "#060b1c",
+    gallery: [
+      {
+        src: "/images/projects/khata/reconciliation.webp",
+        alt: "Khata bank reconciliation screen with unmatched statement lines, a high-confidence suggested match and unreconciled ledger entries",
+        caption: "Bank reconciliation — statement lines with suggested matches",
+        frame: "web",
+      },
+      {
+        src: "/images/projects/khata/trial-balance.webp",
+        alt: "Khata trial balance listing accounts with debit, credit and net columns, and a note that debits equal credits",
+        caption: "Trial balance — debits equal credits, derived from the journal",
+        frame: "web",
+      },
+      {
+        src: "/images/projects/khata/invoices.webp",
+        alt: "Khata invoices list with filters, draft, issued, paid, part paid and overdue badges, totals and open amounts",
+        caption: "Invoices — status, totals and what is still open",
+        frame: "web",
+      },
+      {
+        src: "/images/projects/khata/landing.webp",
+        alt: "Khata landing page with the headline Bookkeeping where the numbers can't drift and a Try the live demo button",
+        caption: "Landing page — one click into the live demo",
+        frame: "web",
+      },
+    ],
+    hue: 262,
+  },
+  {
     slug: "ish-motorcycle-parts",
     title: "ISH Motorcycle Parts",
     tagline: "B2B motorcycle parts marketplace app, live on Google Play",
